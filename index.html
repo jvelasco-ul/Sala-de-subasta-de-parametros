@@ -318,8 +318,8 @@
 </div>
 
 <footer>
-  <p>Procesos Industriales | Ingeniería Industrial | Universidad de Lima</p>
-  <p>Profesor: Juan Velasco Colan | Periodo 2026-2</p>
+  <p>Procesos Industriales | Ingeniería Industrial</p>
+  <p>Profesor: Juan Velasco Colan</p>
   <p style="font-size:0.8rem; opacity:0.7; margin-top:0.5rem;">Página estática para GitHub Pages. Sin backend. Datos en localStorage.</p>
 </footer>
 
@@ -377,6 +377,44 @@
 
   // Cargar registro al abrir
   actualizarRegistro();
+</script>
+<!-- Firebase SDK (versión compat, sin build) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  // ⚠️ REEMPLAZA ESTOS VALORES CON LOS DE TU PROYECTO FIREBASE
+  const firebaseConfig = {
+  apiKey: "AIzaSyAYtHRVOSGhForLW-MBUcdm2zB_fVMpQTA",
+  authDomain: "subastaparametros.firebaseapp.com",
+  databaseURL: "https://subastaparametros-default-rtdb.firebaseio.com",
+  projectId: "subastaparametros",
+  storageBucket: "subastaparametros.firebasestorage.app",
+  messagingSenderId: "303807403338",
+  appId: "1:303807403338:web:3311aef8fb5851bc17ddb3"
+};
+
+  // Inicializar Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // Escuchar intercambios en tiempo real
+  db.ref('intercambios').on('value', (snapshot) => {
+    const data = snapshot.val();
+    const registro = document.getElementById('registro');
+    if (!registro) return;
+    if (!data) {
+      registro.innerHTML = '<p style="opacity:0.8;">Aún no hay intercambios registrados.</p>';
+      return;
+    }
+    let html = '<ul>';
+    Object.keys(data).forEach(key => {
+      const item = data[key];
+      const hora = new Date(item.timestamp).toLocaleTimeString();
+      html += `<li><strong>🔄 Intercambio:</strong> ${item.grupoA} ↔ ${item.grupoB} <span style="opacity:0.7;">(${hora})</span></li>`;
+    });
+    html += '</ul>';
+    registro.innerHTML = html;
+  });
 </script>
 </body>
 </html>
