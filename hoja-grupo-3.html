@@ -55,18 +55,18 @@
   <div class="card">
     <h2>🎯 Zona A: Tu parámetro</h2>
     <div class="parametro-box">
-      <div class="parametro-nombre">Fracción de líquido separado</div>
+      <div class="parametro-nombre">Fracción de líquido separado en el prensado</div>
       <div class="parametro-valor">60% sólidos en torta</div>
       <p style="margin-top:0.8rem;"><strong>Etapa:</strong> Prensado de la torta cocida.</p>
-      <p><strong>Dónde aparece en el balance:</strong> El prensado separa líquido (agua+aceite) de la torta. A mayor fracción de líquido separado, más seca la torta pero más carga orgánica en el líquido.</p>
+      <p><strong>Dónde aparece en el balance:</strong> El prensado separa líquido (agua + aceite) de la torta. La fracción de sólidos en la torta húmeda define cuánto líquido queda y cuánta carga entra al secador.</p>
     </div>
     <div class="formula-box">
       Sólidos: 300 kg/h = Torta × 0.60 → Torta = 500 kg/h
     </div>
     <div class="paradoja-box">
       <strong>❓ Paradoja del Grupo 3:</strong>
-      <p style="margin-top:0.5rem;">¿Cuánto líquido debo dejar en la torta para que el secado sea eficiente? Si dejo más agua, el secador consume más energía; si dejo menos, el prensado gasta más.</p>
-      <p style="margin-top:0.5rem;"><em>Pista: la torta húmeda tiene 60% sólidos. Si el prensado deja 50% sólidos, ¿cuánto pesa la torta?</em></p>
+      <p style="margin-top:0.5rem;">¿Cuánto líquido debo dejar en la torta para que el secado sea eficiente? Si dejo más agua (torta con 50% sólidos), el secador consume más energía. Si dejo menos agua (torta con 70% sólidos), el prensado gasta más energía y se pierden sólidos finos en el líquido.</p>
+      <p style="margin-top:0.5rem;"><em>Pista: la torta húmeda tiene 60% sólidos. Si el prensado deja 50% sólidos, ¿cuánto pesa la torta? ¿Y si deja 70%?</em></p>
     </div>
   </div>
 
@@ -82,8 +82,8 @@
       </div>
       <div class="otro-parametro">
         <span class="grupo-tag">GRUPO 2</span>
-        <h4>Fracción de líquido separado</h4>
-        <span class="valor">60% sólidos en torta</span>
+        <h4>Temperatura de cocción</h4>
+        <span class="valor">85 °C</span>
         <button class="btn btn-secundario" onclick="quieroParametro('grupo2','Grupo 3')">👀 Quiero este parámetro</button>
       </div>
       <div class="otro-parametro">
@@ -110,7 +110,7 @@
     <div style="display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center; margin-top:0.6rem;">
       <select id="grupo-intercambio" style="padding:0.6rem; border-radius:8px; border:2px solid var(--PI-orange-light); font-size:1rem;">
         <option value="Grupo 1">Grupo 1 (Pescado fresco)</option>
-        <option value="Grupo 2">Grupo 2 (Prensado)</option>
+        <option value="Grupo 2">Grupo 2 (Cocción)</option>
         <option value="Grupo 4">Grupo 4 (Centrifugación)</option>
         <option value="Grupo 5">Grupo 5 (Secado)</option>
         <option value="Grupo 6">Grupo 6 (Sostenibilidad)</option>
@@ -121,7 +121,7 @@
 
   <div class="card">
     <h2>📜 Zona C: Registro de tus intercambios</h2>
-    <p>Aquí se muestran los intercambios que tú (Grupo 2) has registrado. También aparecen en la página principal si abres ambas en el mismo navegador.</p>
+    <p>Aquí se muestran los intercambios que tú (Grupo 3) has registrado. También aparecen en la página principal si abres ambas en el mismo navegador.</p>
     <div id="registro-grupo" class="registro-box">
       <p style="opacity:0.8;">Aún no has registrado intercambios.</p>
     </div>
@@ -133,7 +133,7 @@
     <div class="pregunta-final">
       <p><strong>Después de los intercambios, ¿cuál es el parámetro que realmente controla el proceso de harina de pescado? Justifica con un cálculo rápido.</strong></p>
       <p style="font-size:0.9rem; color:var(--PI-gray);">Recuerda: los sólidos se conservan (300 kg/h). El agua se evapora. ¿Qué parámetro hace que el flujo de harina cambie más?</p>
-      <textarea id="respuesta-grupo2" placeholder="Escribe tu justificación aquí..."></textarea>
+      <textarea id="respuesta-grupo3" placeholder="Escribe tu justificación aquí..."></textarea>
       <button class="btn" onclick="guardarRespuesta()" style="margin-top:0.8rem;">💾 Guardar respuesta</button>
       <p id="estado-respuesta" style="margin-top:0.6rem; font-weight:600; color:var(--green);"></p>
     </div>
@@ -149,14 +149,14 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
   const firebaseConfig = {
-    apiKey: "TU_API_KEY",
-    authDomain: "TU_PROYECTO.firebaseapp.com",
-    databaseURL: "https://TU_PROYECTO-default-rtdb.firebaseio.com",
-    projectId: "TU_PROYECTO",
-    storageBucket: "TU_PROYECTO.appspot.com",
-    messagingSenderId: "TU_SENDER_ID",
-    appId: "TU_APP_ID"
-  };
+  apiKey: "AIzaSyAYtHRVOSGhForLW-MBUcdm2zB_fVMpQTA",
+  authDomain: "subastaparametros.firebaseapp.com",
+  databaseURL: "https://subastaparametros-default-rtdb.firebaseio.com",
+  projectId: "subastaparametros",
+  storageBucket: "subastaparametros.firebasestorage.app",
+  messagingSenderId: "303807403338",
+  appId: "1:303807403338:web:3311aef8fb5851bc17ddb3"
+};
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
@@ -171,9 +171,9 @@
 
   function registrarIntercambio() {
     const grupoB = document.getElementById('grupo-intercambio').value;
-    const nuevoIntercambio = { grupoA: "Grupo 2", grupoB: grupoB, timestamp: new Date().toISOString() };
-    db.ref('intercambios/Grupo2_' + grupoB).set(nuevoIntercambio)
-      .then(() => { alert(`🔄 Intercambio registrado: Grupo 2 ↔ ${grupoB}.`); actualizarRegistroGrupo(); })
+    const nuevoIntercambio = { grupoA: "Grupo 3", grupoB: grupoB, timestamp: new Date().toISOString() };
+    db.ref('intercambios/Grupo3_' + grupoB).set(nuevoIntercambio)
+      .then(() => { alert(`🔄 Intercambio registrado: Grupo 3 ↔ ${grupoB}.`); actualizarRegistroGrupo(); })
       .catch((error) => alert('Error: ' + error.message));
   }
 
@@ -185,7 +185,7 @@
       if (data) {
         Object.keys(data).forEach(key => {
           const item = data[key];
-          if (item.grupoA === "Grupo 2" || item.grupoB === "Grupo 2") {
+          if (item.grupoA === "Grupo 3" || item.grupoB === "Grupo 3") {
             const hora = new Date(item.timestamp).toLocaleTimeString();
             html += `<li><strong>🔄 Intercambio:</strong> ${item.grupoA} ↔ ${item.grupoB} <span style="opacity:0.7;">(${hora})</span></li>`;
           }
@@ -196,9 +196,9 @@
   }
 
   function guardarRespuesta() {
-    const texto = document.getElementById('respuesta-grupo2').value;
+    const texto = document.getElementById('respuesta-grupo3').value;
     if (!texto.trim()) { alert('Escribe tu justificación antes de guardar.'); return; }
-    db.ref('respuestas/Grupo2').set({ respuesta: texto, timestamp: new Date().toISOString() });
+    db.ref('respuestas/Grupo3').set({ respuesta: texto, timestamp: new Date().toISOString() });
     document.getElementById('estado-respuesta').innerText = '✅ Respuesta guardada en Firebase.';
   }
 
