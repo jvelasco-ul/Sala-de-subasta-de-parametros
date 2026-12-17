@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Parámetro que Importa | Subasta Semana 1</title>
+<style>
+  :root {
+    --PI-orange: #F97316;
+    --PI-orange-dark: #EA580C;
+    --PI-orange-light: #FB923C;
+    --PI-black: #1a1a1a;
+    --PI-gray-dark: #2d2d2d;
+    --PI-gray: #4a4a4a;
+    --accent: #DC2626;
+    --green: #16a34a;
+    --text: #1f2937;
+    --white: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fafafa 0%, #e5e5e5 100%);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, var(--PI-black) 0%, var(--PI-gray-dark) 100%);
+    color: var(--white);
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 5px solid var(--PI-orange);
+  }
+  header h1 {
+    font-size: 2.2rem;
+    color: var(--PI-orange);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  header p { opacity: 0.95; font-weight: 300; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px var(--shadow);
+    border-left: 6px solid var(--PI-orange);
+  }
+  h2 {
+    color: var(--PI-orange-dark);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--PI-orange);
+    font-size: 1.7rem;
+  }
+  h3 { color: var(--PI-orange); margin: 1.2rem 0 0.8rem; font-size: 1.25rem; }
+  p { margin-bottom: 1rem; text-align: justify; }
+  .info-box {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border-left: 5px solid var(--PI-orange);
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .tip-box {
+    background: linear-gradient(135deg, #fefcbf 0%, #fef3c7 100%);
+    border-left: 5px solid var(--PI-orange-light);
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .grupos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .grupo-card {
+    background: var(--white);
+    border: 2px solid var(--PI-orange-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+  .grupo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(249, 115, 22, 0.3);
+    border-color: var(--PI-orange);
+  }
+  .grupo-card .grupo-num {
+    background: var(--PI-black);
+    color: var(--PI-orange);
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+  .grupo-card h4 {
+    color: var(--PI-orange-dark);
+    margin-bottom: 0.4rem;
+    font-size: 1.15rem;
+  }
+  .grupo-card .parametro {
+    font-weight: 700;
+    color: var(--PI-black);
+    font-size: 1rem;
+  }
+  .grupo-card .valor {
+    font-family: 'Courier New', monospace;
+    background: #f3f4f6;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .btn {
+    background: var(--PI-black);
+    color: var(--PI-orange);
+    border: 2px solid var(--PI-orange);
+    padding: 0.8rem 1.6rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover {
+    background: var(--PI-orange);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .btn-secundario {
+    background: var(--white);
+    color: var(--PI-orange-dark);
+    border: 2px solid var(--PI-orange);
+  }
+  .btn-secundario:hover {
+    background: var(--PI-orange);
+    color: var(--white);
+  }
+  .registro-box {
+    background: var(--PI-gray-dark);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    border: 2px solid var(--PI-orange);
+  }
+  .registro-box ul { list-style: none; padding-left: 0; }
+  .registro-box li {
+    padding: 0.6rem 0.8rem;
+    margin: 0.4rem 0;
+    background: rgba(255,255,255,0.08);
+    border-left: 4px solid var(--PI-orange);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+  .preguntas-cierre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .pregunta-cierre {
+    background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+    border-left: 5px solid #7C3AED;
+    padding: 1.2rem;
+    border-radius: 0 12px 12px 0;
+    font-weight: 500;
+  }
+  footer {
+    background: var(--PI-black);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 5px solid var(--PI-orange);
+  }
+  @media (max-width: 768px) {
+    header h1 { font-size: 1.6rem; }
+    .container { padding: 1rem; }
+    .card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 EL PARÁMETRO QUE IMPORTA</h1>
+  <p>Subasta de Parámetros | Procesos Industriales | Semana 1</p>
+  <p>Universidad de Lima | Ingeniería Industrial | 2026-2</p>
+</header>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="card">
+    <h2>📋 Cómo funciona esta sala</h2>
+    <div class="info-box">
+      <p>Cada grupo posee <strong>un parámetro del proceso de harina de pescado</strong>. No todos los parámetros importan igual. Van a <strong>negociar, intercambiar y demostrar</strong> cuál es el parámetro que realmente controla el resultado final.</p>
+      <p><strong>Regla de oro:</strong> Para comprar un parámetro de otro grupo, debes demostrar con un cálculo rápido por qué tu parámetro (o el que ofreces) es más valioso para el proceso. No se compra con dinero: se compra con argumentos.</p>
+    </div>
+    <div class="tip-box">
+      <strong>⏱️ Tiempo de la dinámica:</strong> 45-60 minutos.<br>
+      <strong>Paso 1:</strong> Cada grupo abre su hoja (5-15 min).<br>
+      <strong>Paso 2:</strong> Ronda de intercambios (15-30 min).<br>
+      <strong>Paso 3:</strong> Cálculo rápido con el parámetro intercambiado (30-45 min).<br>
+      <strong>Paso 4:</strong> Cierre y preguntas de CEO/CPO (45-60 min).
+    </div>
+  </div>
+
+  <!-- DIAGRAMA -->
+  <div class="card">
+    <h2>🐟 El proceso: Harina de Pescado</h2>
+    <p>Este es el proceso que todos los grupos están analizando. Cada grupo controla un parámetro distinto de esta cadena.</p>
+    <!-- Si tienes la imagen, descomenta la siguiente línea y borra el placeholder -->
+    <!-- <img src="assets/diagrama-harina-pescado.png" alt="Diagrama de flujo del proceso de harina de pescado" style="max-width:100%; border-radius:12px; border:2px solid #FB923C; margin:1rem 0;"> -->
+    <div style="background: var(--PI-black); color: var(--PI-orange); padding: 1.5rem; border-radius: 12px; text-align: center; font-family: 'Courier New', monospace; font-size: 0.95rem; line-height: 2;">
+      Pescado fresco: 1000 kg/h (70% agua, 30% sólidos)<br>
+      ↓ [COCCIÓN] → ↓ [PRENSADO] → ↓ [CENTRIFUGACIÓN] → Aceite<br>
+      ↓ Torta húmeda: ? kg/h (40% agua, 60% sólidos)<br>
+      ↓ [SECADO] → ↓ Harina de pescado: ? kg/h (10% agua, 90% sólidos)<br>
+      ↓ Agua evaporada: ? kg/h
+    </div>
+    <p style="font-size:0.85rem; color:var(--PI-gray); font-style:italic; margin-top:0.8rem;">Figura 1: Diagrama de flujo del proceso de harina de pescado (Semana 1, Actividad 1).</p>
+  </div>
+
+  <!-- GRUPOS -->
+  <div class="card">
+    <h2>👥 Entra a tu hoja de grupo</h2>
+    <p>Haz clic en tu grupo para abrir tu hoja. Cada hoja tiene tu parámetro, tu paradoja y los botones de intercambio.</p>
+    <div class="grupos-grid">
+      <a href="hoja-grupo-1.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 1</span>
+        <h4>Pescado fresco</h4>
+        <p class="parametro">Flujo de entrada</p>
+        <span class="valor">1000 kg/h</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Si aumento el flujo, aumenta la harina proporcionalmente?</p>
+      </a>
+      <a href="hoja-grupo-2.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 2</span>
+        <h4>Cocción</h4>
+        <p class="parametro">Temperatura de cocción</p>
+        <span class="valor">85 °C</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Más temperatura = más sólidos recuperados, o se degradan?</p>
+      </a>
+      <a href="hoja-grupo-3.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 3</span>
+        <h4>Prensado</h4>
+        <p class="parametro">Fracción de líquido separado</p>
+        <span class="valor">60% sólidos en torta</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Cuánto líquido debo dejar en la torta para que el secado sea eficiente?</p>
+      </a>
+      <a href="hoja-grupo-4.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 4</span>
+        <h4>Centrifugación</h4>
+        <p class="parametro">Eficiencia de separación de aceite</p>
+        <span class="valor">92% aceite recuperado</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Vale la pena recuperar más aceite a costa de más agua en la torta?</p>
+      </a>
+      <a href="hoja-grupo-5.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 5</span>
+        <h4>Secado</h4>
+        <p class="parametro">Humedad final de la harina</p>
+        <span class="valor">10% agua</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Por qué 10% y no 5%? ¿Qué parámetro controla realmente?</p>
+      </a>
+      <a href="hoja-grupo-6.html" class="grupo-card">
+        <span class="grupo-num">GRUPO 6</span>
+        <h4>Sostenibilidad</h4>
+        <p class="parametro">Tasa de recirculación de agua</p>
+        <span class="valor">40% → 90%</span>
+        <p style="font-size:0.85rem; margin-top:0.6rem; color:var(--PI-gray);">Paradoja: ¿Recircular más agua reduce el consumo, o aumenta la carga en el secado?</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <div class="card">
+    <h2>🔄 Registro de intercambios (en vivo)</h2>
+    <p>Aquí aparecen los intercambios que los grupos registren en sus hojas. Si abres esta página en el mismo navegador donde abriste las hojas, verás el historial.</p>
+    <div id="registro" class="registro-box">
+      <p style="opacity:0.8;">Aún no hay intercambios registrados. Cuando un grupo registre uno en su hoja, aparecerá aquí.</p>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+      <button class="btn" onclick="actualizarRegistro()">🔄 Actualizar registro</button>
+      <button class="btn btn-secundario" onclick="exportarJSON()">💾 Exportar JSON (evidencia)</button>
+      <button class="btn btn-secundario" onclick="limpiarRegistro()">🗑️ Limpiar registro</button>
+    </div>
+  </div>
+
+  <!-- PREGUNTAS DE CIERRE -->
+  <div class="card">
+    <h2>🧠 Preguntas de cierre (para CEO/CPO)</h2>
+    <p>Al final de la clase, responde en voz alta o por escrito:</p>
+    <div class="preguntas-cierre">
+      <div class="pregunta-cierre">
+        <strong>1.</strong> Si tuvieras que eliminar un parámetro de la lista, ¿cuál eliminarías y por qué?
+      </div>
+      <div class="pregunta-cierre">
+        <strong>2.</strong> ¿Qué parámetro compraste y qué parámetro vendiste? ¿Qué ganaste con el intercambio?
+      </div>
+      <div class="pregunta-cierre">
+        <strong>3.</strong> Si el precio del pescado sube 20%, ¿qué parámetro ajustarías primero?
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Procesos Industriales | Ingeniería Industrial | Universidad de Lima</p>
+  <p>Profesor: Juan Velasco Colan | Periodo 2026-2</p>
+  <p style="font-size:0.8rem; opacity:0.7; margin-top:0.5rem;">Página estática para GitHub Pages. Sin backend. Datos en localStorage.</p>
+</footer>
+
+<script>
+  // Mostrar intercambios registrados en localStorage
+  function actualizarRegistro() {
+    const registro = document.getElementById('registro');
+    let html = '';
+    let hayDatos = false;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith('intercambio_') || key.startsWith('interes_')) {
+        hayDatos = true;
+        const data = JSON.parse(localStorage.getItem(key));
+        const hora = new Date(data.timestamp).toLocaleTimeString();
+        const tipo = key.startsWith('intercambio_') ? '🔄 Intercambio' : '👀 Interés';
+        html += `<li><strong>${tipo}:</strong> ${data.grupoA || data.grupoInteresado} ↔ ${data.grupoB || data.grupoOrigen} <span style="opacity:0.7;">(${hora})</span></li>`;
+      }
+    }
+    if (!hayDatos) {
+      registro.innerHTML = '<p style="opacity:0.8;">Aún no hay intercambios registrados. Cuando un grupo registre uno en su hoja, aparecerá aquí.</p>';
+    } else {
+      registro.innerHTML = '<ul>' + html + '</ul>';
+    }
+  }
+
+  function exportarJSON() {
+    const datos = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith('interes_') || key.startsWith('intercambio_')) {
+        datos[key] = JSON.parse(localStorage.getItem(key));
+      }
+    }
+    const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `subasta-parametros-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+
+  function limpiarRegistro() {
+    if (!confirm('¿Borrar todos los intercambios registrados?')) return;
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith('interes_') || key.startsWith('intercambio_')) {
+        keys.push(key);
+      }
+    }
+    keys.forEach(k => localStorage.removeItem(k));
+    actualizarRegistro();
+  }
+
+  // Cargar registro al abrir
+  actualizarRegistro();
+</script>
+</body>
+</html>
