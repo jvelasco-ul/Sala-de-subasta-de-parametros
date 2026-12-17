@@ -329,17 +329,23 @@
 
   // Registrar intercambio
   function registrarIntercambio() {
-    const grupoB = document.getElementById('grupo-intercambio').value;
-    const key = `intercambio_Grupo1_${grupoB}`;
-    localStorage.setItem(key, JSON.stringify({
-      timestamp: new Date().toISOString(),
-      grupoA: "Grupo 1",
-      grupoB: grupoB,
-      estado: "intercambiado"
-    }));
-    alert(`🔄 Intercambio registrado: Grupo 1 ↔ ${grupoB}.\n\nRecuerda: el intercambio solo es válido si ambos grupos demuestran que el trueque mejora su comprensión del proceso.`);
-    actualizarRegistroGrupo();
-  }
+  const grupoB = document.getElementById('grupo-intercambio').value;
+  const nuevoIntercambio = {
+    grupoA: "Grupo 1",
+    grupoB: grupoB,
+    timestamp: new Date().toISOString()
+  };
+  
+  // Escribir en Firebase (clave única por grupo)
+  db.ref('intercambios/Grupo1_' + grupoB).set(nuevoIntercambio)
+    .then(() => {
+      alert(`🔄 Intercambio registrado: Grupo 1 ↔ ${grupoB}.\n\nEl profesor lo verá en la página principal.`);
+      actualizarRegistroGrupo();
+    })
+    .catch((error) => {
+      alert('Error al registrar: ' + error.message);
+    });
+}
 
   // Mostrar registro del grupo
   function actualizarRegistroGrupo() {
