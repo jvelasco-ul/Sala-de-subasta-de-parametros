@@ -1,1 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo 3: Prensado | Subasta de Parámetros</title>
+<style>
+  :root { --PI-orange:#F97316; --PI-orange-dark:#EA580C; --PI-orange-light:#FB923C; --PI-black:#1a1a1a; --PI-gray-dark:#2d2d2d; --PI-gray:#4a4a4a; --green:#16a34a; --red:#DC2626; --text:#1f2937; --white:#ffffff; --shadow:rgba(0,0,0,0.15); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:linear-gradient(135deg,#fafafa 0%,#e5e5e5 100%); color:var(--text); line-height:1.7; }
+  header { background:linear-gradient(135deg,var(--PI-black) 0%,var(--PI-gray-dark) 100%); color:var(--white); padding:1.8rem; text-align:center; border-bottom:5px solid var(--PI-orange); }
+  header h1 { font-size:2rem; color:var(--PI-orange); text-shadow:2px 2px 4px rgba(0,0,0,0.5); }
+  header p { opacity:0.95; font-weight:300; }
+  .container { max-width:1100px; margin:0 auto; padding:2rem; }
+  .card { background:var(--white); border-radius:16px; padding:2rem; margin-bottom:2rem; box-shadow:0 8px 24px var(--shadow); border-left:6px solid var(--PI-orange); }
+  h2 { color:var(--PI-orange-dark); margin-bottom:1.2rem; padding-bottom:0.6rem; border-bottom:3px solid var(--PI-orange); font-size:1.6rem; }
+  h3 { color:var(--PI-orange); margin:1.2rem 0 0.8rem; font-size:1.2rem; }
+  p { margin-bottom:1rem; text-align:justify; }
+  .parametro-box { background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%); border-left:5px solid var(--PI-orange); padding:1.8rem; border-radius:0 12px 12px 0; margin:1.2rem 0; }
+  .parametro-nombre { font-size:1.5rem; font-weight:700; color:var(--PI-orange-dark); margin-bottom:0.4rem; }
+  .parametro-valor { font-family:'Courier New',monospace; background:var(--PI-black); color:var(--PI-orange); padding:0.4rem 0.9rem; border-radius:6px; display:inline-block; font-size:1.1rem; margin:0.4rem 0; }
+  .paradoja-box { background:linear-gradient(135deg,#ede9fe 0%,#ddd6fe 100%); border-left:5px solid #7C3AED; padding:1.5rem; border-radius:0 12px 12px 0; margin:1.2rem 0; }
+  .paradoja-box strong { color:#7C3AED; }
+  .formula-box { background:var(--PI-gray-dark); color:var(--white); padding:1.2rem; border-radius:8px; font-family:'Courier New',monospace; text-align:center; font-size:1.1rem; margin:1rem 0; border:2px solid var(--PI-orange); }
+  .otros-parametros { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-top:1rem; }
+  .otro-parametro { background:var(--white); border:2px solid var(--PI-orange-light); border-radius:10px; padding:1.2rem; }
+  .otro-parametro h4 { color:var(--PI-orange-dark); margin-bottom:0.3rem; font-size:1.05rem; }
+  .otro-parametro .grupo-tag { background:var(--PI-black); color:var(--PI-orange); display:inline-block; padding:0.2rem 0.6rem; border-radius:12px; font-size:0.75rem; font-weight:700; margin-bottom:0.4rem; }
+  .otro-parametro .valor { font-family:'Courier New',monospace; font-size:0.9rem; color:var(--PI-gray); display:block; margin:0.3rem 0; }
+  .btn { background:var(--PI-black); color:var(--PI-orange); border:2px solid var(--PI-orange); padding:0.7rem 1.4rem; border-radius:25px; font-size:0.95rem; font-weight:600; cursor:pointer; transition:all 0.3s; margin-top:0.6rem; }
+  .btn:hover { background:var(--PI-orange); color:var(--white); transform:translateY(-2px); }
+  .btn-secundario { background:var(--white); color:var(--PI-orange-dark); border:2px solid var(--PI-orange); }
+  .btn-secundario:hover { background:var(--PI-orange); color:var(--white); }
+  .btn-intercambio { background:var(--green); color:var(--white); border:2px solid var(--green); }
+  .btn-intercambio:hover { background:#15803d; }
+  .registro-box { background:var(--PI-gray-dark); color:var(--white); border-radius:12px; padding:1.5rem; margin-top:1rem; border:2px solid var(--PI-orange); }
+  .registro-box ul { list-style:none; padding-left:0; }
+  .registro-box li { padding:0.6rem 0.8rem; margin:0.4rem 0; background:rgba(255,255,255,0.08); border-left:4px solid var(--PI-orange); border-radius:0 6px 6px 0; font-size:0.95rem; }
+  .pregunta-final { background:linear-gradient(135deg,#f0fdf4 0%,#bbf7d0 100%); border-left:5px solid var(--green); padding:1.5rem; border-radius:0 12px 12px 0; margin-top:1.5rem; }
+  .pregunta-final textarea { width:100%; min-height:100px; padding:0.8rem; border-radius:8px; border:2px solid var(--PI-orange-light); font-family:inherit; font-size:1rem; margin-top:0.6rem; }
+  .volver { display:inline-block; margin-bottom:1rem; color:var(--PI-orange-dark); text-decoration:none; font-weight:600; }
+  .volver:hover { text-decoration:underline; }
+  footer { background:var(--PI-black); color:var(--white); text-align:center; padding:2rem; margin-top:3rem; border-top:5px solid var(--PI-orange); }
+  @media (max-width:768px) { header h1 { font-size:1.5rem; } .container { padding:1rem; } .card { padding:1.5rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌱 GRUPO 6: SOSTENIBILIDAD</h1>
+  <p>Subasta de Parámetros | Procesos Industriales | Semana 1</p>
+</header>
+<div class="container">
+  <a href="index.html" class="volver">← Volver a la sala de subasta</a>
 
+  <div class="card">
+    <h2>🎯 Zona A: Tu parámetro</h2>
+    <div class="parametro-box">
+      <div class="parametro-nombre">Tasa de recirculación de agua</div>
+      <div class="parametro-valor">40% → 90%</div>
+      <p style="margin-top:0.8rem;"><strong>Etapa:</strong> Recirculación de agua de proceso (centrifugación y prensado).</p>
+      <p><strong>Dónde aparece en el balance:</strong> El agua separada en centrifugación y prensado puede tratarse y recircularse. La tasa de recirculación define cuánta agua fresca se extrae y cuánta carga contaminante se devuelve al proceso.</p>
+    </div>
+    <div class="formula-box">
+      %Recirc = (Recirculado / Total) × 100
+    </div>
+    <div class="paradoja-box">
+      <strong>❓ Paradoja del Grupo 6:</strong>
+      <p style="margin-top:0.5rem;">¿Recircular más agua reduce el consumo de agua fresca, o aumenta la carga en el secado? Si recirculas agua con sólidos finos, el secador debe evaporar más agua. El caso de Arequipa (mina de cobre) subió la recirculación de 40% a 90% y ahorró $3.2M/año. ¿Se puede aplicar lo mismo aquí sin afectar la calidad de la harina?</p>
+      <p style="margin-top:0.5rem;"><em>Pista: recircular agua reduce la extracción de agua fresca (impacto positivo), pero si esa agua tiene carga orgánica, el tratamiento cuesta energía y el secado consume más. ¿Dónde está el óptimo?</em></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👀 Zona B: Los parámetros de otros grupos</h2>
+    <p>Si quieres uno, haz clic en <strong>"Quiero este parámetro"</strong> y argumenta por qué tu parámetro (o el que ofreces) es más valioso para el proceso.</p>
+    <div class="otros-parametros">
+      <div class="otro-parametro">
+        <span class="grupo-tag">GRUPO 1</span>
+        <h4>Flujo de entrada de pescado fresco</h4>
+        <span class="valor">1000 kg/h</span>
+        <button class="btn btn-secundario" onclick="quieroParametro('grupo1','Grupo 6')">👀 Quiero este parámetro</button>
+      </div>
+      <div class="otro-parametro">
+        <span class="grupo-tag">GRUPO 2</span>
+        <h4>Temperatura de cocción</h4>
+        <span class="valor">85 °C</span>
+        <button class="btn btn-secundario" onclick="quieroParametro('grupo2','Grupo 6')">👀 Quiero este parámetro</button>
+      </div>
+      <div class="otro-parametro">
+        <span class="grupo-tag">GRUPO 3</span>
+        <h4>Fracción de líquido separado</h4>
+        <span class="valor">60% sólidos en torta</span>
+        <button class="btn btn-secundario" onclick="quieroParametro('grupo3','Grupo 6')">👀 Quiero este parámetro</button>
+      </div>
+      <div class="otro-parametro">
+        <span class="grupo-tag">GRUPO 4</span>
+        <h4>Eficiencia de centrifugación</h4>
+        <span class="valor">92% aceite recuperado</span>
+        <button class="btn btn-secundario" onclick="quieroParametro('grupo4','Grupo 6')">👀 Quiero este parámetro</button>
+      </div>
+      <div class="otro-parametro">
+        <span class="grupo-tag">GRUPO 5</span>
+        <h4>Humedad final de harina</h4>
+        <span class="valor">10% agua</span>
+        <button class="btn btn-secundario" onclick="quieroParametro('grupo5','Grupo 6')">👀 Quiero este parámetro</button>
+      </div>
+    </div>
+    <h3>🔄 Ofrecer mi parámetro a cambio</h3>
+    <p><strong>Regla de 30 min:</strong> Solo puedes hacer <strong>UN intercambio</strong>. Elige el parámetro que más te ayude a responder tu paradoja.</p>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center; margin-top:0.6rem;">
+      <select id="grupo-intercambio" style="padding:0.6rem; border-radius:8px; border:2px solid var(--PI-orange-light); font-size:1rem;">
+        <option value="Grupo 1">Grupo 1 (Pescado fresco)</option>
+        <option value="Grupo 2">Grupo 2 (Cocción)</option>
+        <option value="Grupo 3">Grupo 3 (Prensado)</option>
+        <option value="Grupo 4">Grupo 4 (Centrifugación)</option>
+        <option value="Grupo 5">Grupo 5 (Secado)</option>
+      </select>
+      <button class="btn btn-intercambio" onclick="registrarIntercambio()">🔄 Registrar MI único intercambio</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📜 Zona C: Registro de tus intercambios</h2>
+    <p>Aquí se muestran los intercambios que tú (Grupo 6) has registrado. También aparecen en la página principal si abres ambas en el mismo navegador.</p>
+    <div id="registro-grupo" class="registro-box">
+      <p style="opacity:0.8;">Aún no has registrado intercambios.</p>
+    </div>
+    <button class="btn" onclick="actualizarRegistroGrupo()">🔄 Actualizar</button>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Pregunta de cierre del Grupo 6</h2>
+    <div class="pregunta-final">
+      <p><strong>Después de los intercambios, ¿cuál es el parámetro que realmente controla el proceso de harina de pescado? Justifica con un cálculo rápido.</strong></p>
+      <p style="font-size:0.9rem; color:var(--PI-gray);">Recuerda: los sólidos se conservan (300 kg/h). El agua se evapora. ¿Qué parámetro hace que el flujo de harina cambie más?</p>
+      <textarea id="respuesta-grupo6" placeholder="Escribe tu justificación aquí..."></textarea>
+      <button class="btn" onclick="guardarRespuesta()" style="margin-top:0.8rem;">💾 Guardar respuesta</button>
+      <p id="estado-respuesta" style="margin-top:0.6rem; font-weight:600; color:var(--green);"></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Procesos Industriales | Ingeniería Industrial | Universidad de Lima</p>
+  <p>Profesor: Juan Velasco Colan | Periodo 2026-2</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyAYtHRVOSGhForLW-MBUcdm2zB_fVMpQTA",
+  authDomain: "subastaparametros.firebaseapp.com",
+  databaseURL: "https://subastaparametros-default-rtdb.firebaseio.com",
+  projectId: "subastaparametros",
+  storageBucket: "subastaparametros.firebasestorage.app",
+  messagingSenderId: "303807403338",
+  appId: "1:303807403338:web:3311aef8fb5851bc17ddb3"
+};
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function quieroParametro(grupoOrigen, grupoInteresado) {
+    db.ref(`intereses/${grupoInteresado}_${grupoOrigen}`).set({
+      grupoInteresado: grupoInteresado, grupoOrigen: grupoOrigen,
+      timestamp: new Date().toISOString()
+    });
+    alert(`✅ Registrado: ${grupoInteresado} quiere el parámetro del ${grupoOrigen}.`);
+    actualizarRegistroGrupo();
+  }
+
+  function registrarIntercambio() {
+    const grupoB = document.getElementById('grupo-intercambio').value;
+    const nuevoIntercambio = { grupoA: "Grupo 6", grupoB: grupoB, timestamp: new Date().toISOString() };
+    db.ref('intercambios/Grupo6_' + grupoB).set(nuevoIntercambio)
+      .then(() => { alert(`🔄 Intercambio registrado: Grupo 6 ↔ ${grupoB}.`); actualizarRegistroGrupo(); })
+      .catch((error) => alert('Error: ' + error.message));
+  }
+
+  function actualizarRegistroGrupo() {
+    const registro = document.getElementById('registro-grupo');
+    db.ref('intercambios').on('value', (snapshot) => {
+      const data = snapshot.val();
+      let html = '';
+      if (data) {
+        Object.keys(data).forEach(key => {
+          const item = data[key];
+          if (item.grupoA === "Grupo 6" || item.grupoB === "Grupo 6") {
+            const hora = new Date(item.timestamp).toLocaleTimeString();
+            html += `<li><strong>🔄 Intercambio:</strong> ${item.grupoA} ↔ ${item.grupoB} <span style="opacity:0.7;">(${hora})</span></li>`;
+          }
+        });
+      }
+      registro.innerHTML = html ? '<ul>' + html + '</ul>' : '<p style="opacity:0.8;">Aún no has registrado intercambios.</p>';
+    });
+  }
+
+  function guardarRespuesta() {
+    const texto = document.getElementById('respuesta-grupo6').value;
+    if (!texto.trim()) { alert('Escribe tu justificación antes de guardar.'); return; }
+    db.ref('respuestas/Grupo6').set({ respuesta: texto, timestamp: new Date().toISOString() });
+    document.getElementById('estado-respuesta').innerText = '✅ Respuesta guardada en Firebase.';
+  }
+
+  actualizarRegistroGrupo();
+</script>
+</body>
+</html>
